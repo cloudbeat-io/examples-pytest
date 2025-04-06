@@ -1,7 +1,8 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from utils.readProps import ReadConfig  
+from utils.readProps import ReadConfig
+
 
 class LoginPage:
     WINDOW_TITLE = 'Swag Labs'
@@ -10,7 +11,7 @@ class LoginPage:
     PASSWORD_FIELD = (By.ID, 'password')
     LOGIN_BUTTON = (By.ID, 'login-button')
     ERROR_MESSAGE = (By.CSS_SELECTOR, '[data-test="error"]')
-    BASE_URL = ReadConfig.getURL()  
+    BASE_URL = ReadConfig.getURL()
 
     def __init__(self, driver):
         self.driver = driver
@@ -46,4 +47,3 @@ class LoginPage:
         error_message = self.wait_for_element(*self.ERROR_MESSAGE).text.strip()
         assert error_message == expected_message, f"Expected error '{expected_message}', but got '{error_message}'"
         print(f'\n🛈  Error message displayed -> {error_message}')
-        

@@ -1,7 +1,7 @@
 import os
 import logging
 
-path = '\\Logs\\automation.log'
+path = '\\logs\\automation.log'
 path = '..' + path if 'Tests' in os.getcwd() else '.' + path
 
 

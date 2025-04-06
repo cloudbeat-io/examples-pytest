@@ -1,8 +1,8 @@
 import os
 import configparser
 
-path = '\\Configuration\\config.ini'
-path = '..' + path if 'Tests' in os.getcwd() else '.' + path
+path = '/configuration/config.ini'
+path = '..' + path if 'tests' in os.getcwd() else '.' + path
 config = configparser.RawConfigParser()
 config.read(path)
 

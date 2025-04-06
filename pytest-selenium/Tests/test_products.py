@@ -1,7 +1,7 @@
 from Pages.Login import LoginPage
 from Pages.Products import ProductsPage
-from utils.logger import CreateLog
-from utils.readProps import ReadConfig
+from src.utils import CreateLog
+from src.utils import ReadConfig
 
 class Test_Products_SauceDemo:
     BASE_URL = ReadConfig.getURL()

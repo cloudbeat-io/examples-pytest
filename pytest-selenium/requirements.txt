@@ -34,3 +34,7 @@ webdriver-manager
 websocket-client
 websockets
 wsproto
+cloudbeat-common
+cloudbeat-pytest
+cloudbeat-selenium
+uuid

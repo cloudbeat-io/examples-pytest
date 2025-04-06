@@ -1,9 +1,10 @@
-from Pages.Login import LoginPage
 from utils.logger import CreateLog
 from utils.readProps import ReadConfig
+from pages.login import LoginPage
 
-class Test_Login_SauceDemo:
-    BASE_URL = ReadConfig.getURL() 
+
+class TestLoginSauceDemo:
+    BASE_URL = ReadConfig.getURL()
     standard_user = ReadConfig.getStandardUser()
     locked_user = ReadConfig.getLockedUser()
     invalid_user = ReadConfig.getInvalidUser()
@@ -53,4 +54,5 @@ class Test_Login_SauceDemo:
 
         self.log.info('03. Submit login and verify error')
         login_page.press_login_button()
-        login_page.assert_login_error_message("Epic sadface: Username and password do not match any user in this service")
+        login_page.assert_login_error_message(
+            "Epic sadface: Username and password do not match any user in this service")
