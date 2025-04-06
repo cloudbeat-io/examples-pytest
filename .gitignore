@@ -1,0 +1,6 @@
+# Configuration/
+env/
+data/
+pages/__pycache__/
+tests/__pycache__/
+Logs/
