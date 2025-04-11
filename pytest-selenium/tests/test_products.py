@@ -1,9 +1,9 @@
-from Pages.Login import LoginPage
-from Pages.Products import ProductsPage
-from src.utils import CreateLog
-from src.utils import ReadConfig
+from pages.login import LoginPage
+from pages.products import ProductsPage
+from utils.logger import CreateLog
+from utils.readProps import ReadConfig
 
-class Test_Products_SauceDemo:
+class TestProductsSauceDemo:
     BASE_URL = ReadConfig.getURL()
     standard_user = ReadConfig.getStandardUser()
     password = ReadConfig.getPassword()
