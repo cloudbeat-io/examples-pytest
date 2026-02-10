@@ -1,9 +1,8 @@
 import os
 import logging
 
-path = '\\logs\\automation.log'
-path = '..' + path if 'Tests' in os.getcwd() else '.' + path
-
+path = os.path.join('.', 'logs', 'automation.log')
+os.makedirs(os.path.dirname(path), exist_ok=True)
 
 class CreateLog:
     @staticmethod
