@@ -1,11 +1,9 @@
 cloudbeat-common
 cloudbeat-pytest
 cloudbeat-selenium
-openpyxl
 pytest
 pytest-base-url
 pytest-env
 pytest-html
 pytest-xdist
 selenium
-uuid

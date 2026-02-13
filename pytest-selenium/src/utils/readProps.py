@@ -15,15 +15,15 @@ class ReadConfig():
     @staticmethod
     def getStandardUser():
         return config.get('global data', 'standardUser')
-    
+
     @staticmethod
     def getLockedUser():
         return config.get('global data', 'lockedUser')
-    
+
     @staticmethod
     def getInvalidUser():
         return config.get('global data', 'invalidUser')
-    
+
     @staticmethod
     def getPassword():
         return config.get('global data', 'password')

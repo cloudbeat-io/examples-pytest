@@ -1,6 +1,6 @@
 import uuid
-
 import pytest
+
 from selenium import webdriver
 from cloudbeat_common.models import CbConfig
 from cloudbeat_common.reporter import CbTestReporter
