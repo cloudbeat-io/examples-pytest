@@ -1,8 +1,10 @@
 import os
 import configparser
 
-path = '/configuration/config.ini'
-path = '..' + path if 'tests' in os.getcwd() else '.' + path
+# resolve relative to this file, not the process CWD - the CWD depends on where
+# pytest is invoked from (e.g. CloudBeat runs it from the repo root, not this
+# project's own folder), so a CWD-relative path silently reads a missing file
+path = os.path.join(os.path.dirname(__file__), '..', '..', 'configuration', 'config.ini')
 config = configparser.RawConfigParser()
 config.read(path)
 
