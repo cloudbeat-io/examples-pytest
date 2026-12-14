@@ -1,3 +1,4 @@
+import os
 import uuid
 import pytest
 
@@ -26,7 +27,13 @@ def cb_reporter(cb_config):
 
 @pytest.fixture()
 def setup(cb_reporter):
-    driver = webdriver.Chrome()
+    # CloudBeat's Docker agent has no browser of its own, its browsers are served by a Selenium server (Selenoid).
+    # CB_SELENIUM_URL is set when the agent running the tests has such a server
+    selenium_url = os.environ.get("CB_SELENIUM_URL")
+    if selenium_url:
+        driver = webdriver.Remote(command_executor=selenium_url, options=webdriver.ChromeOptions())
+    else:
+        driver = webdriver.Chrome()
     wrapper = CbSeleniumWrapper(cb_reporter)
     wrapped_driver = wrapper.wrap(driver)
     yield wrapped_driver
